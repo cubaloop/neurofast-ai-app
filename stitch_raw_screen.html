@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeuroFast AI - Fasting, Meal Scanner &amp; Dopamine Focus Timer</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#86948a",
+            "on-secondary-fixed-variant": "#653e00",
+            "surface-container-highest": "#31353b",
+            "primary-fixed": "#6ffbbe",
+            "inverse-primary": "#006c49",
+            "on-primary-container": "#00422b",
+            "primary-fixed-dim": "#4edea3",
+            "primary-container": "#10b981",
+            "tertiary-container": "#3eb686",
+            "secondary-fixed-dim": "#ffb95f",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#2a1700",
+            "on-primary-fixed-variant": "#005236",
+            "inverse-surface": "#e0e2ea",
+            "primary": "#4edea3",
+            "inverse-on-surface": "#2d3136",
+            "on-surface-variant": "#bbcabf",
+            "on-surface": "#e0e2ea",
+            "secondary-fixed": "#ffddb8",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#002113",
+            "surface-container": "#1c2025",
+            "tertiary-fixed": "#85f8c4",
+            "on-secondary-container": "#5b3800",
+            "on-error": "#690005",
+            "on-tertiary-container": "#00422c",
+            "surface-container-high": "#262a30",
+            "outline-variant": "#3c4a42",
+            "secondary-container": "#ee9800",
+            "on-tertiary": "#003825",
+            "on-background": "#e0e2ea",
+            "tertiary": "#68dba9",
+            "surface-dim": "#101419",
+            "on-tertiary-fixed-variant": "#005137",
+            "on-primary": "#003824",
+            "surface-bright": "#36393f",
+            "surface-tint": "#4edea3",
+            "on-tertiary-fixed": "#002114",
+            "on-secondary": "#472a00",
+            "surface-container-low": "#181c21",
+            "error-container": "#93000a",
+            "surface": "#101419",
+            "tertiary-fixed-dim": "#68dba9",
+            "surface-container-lowest": "#0a0e14",
+            "background": "#101419",
+            "surface-variant": "#31353b",
+            "secondary": "#ffb95f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.25rem",
+            "space-xl": "2.25rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "metric-xl": ["Inter", "sans-serif"],
+            "display-hero": ["Inter", "sans-serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "display-hero-mobile": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "metric-xl-mobile": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "metric-xl": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "display-hero": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+            "label-caps": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "metric-xl-mobile": ["30px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Subtle bioluminescent halos & glass borders */
+    .glass-tile {
+      background: rgba(24, 28, 33, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    }
+    .glow-primary {
+      box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.28);
+    }
+    .glow-secondary {
+      box-shadow: 0 0 24px -4px rgba(255, 185, 95, 0.25);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Main Mobile App Canvas Shell (Max 512px standard Play Store executive phone layout) -->
+<div class="relative max-w-lg mx-auto min-h-screen flex flex-col bg-surface pb-44">
+<!-- Ambient Top Radial Aurora Glow -->
+<div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-96 h-80 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+<div class="pointer-events-none absolute top-48 right-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
+<!-- SHARED COMPONENT: TopAppBar (Strict JSON & Guidance Adherence) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-margin py-3 max-w-lg mx-auto w-full bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<!-- Leading: Executive Avatar with VIP emerald status ring -->
+<div class="flex items-center gap-space-sm active:scale-95 transition-transform duration-150 cursor-pointer">
+<div class="relative p-0.5 rounded-full ring-2 ring-primary/80 shadow-sm glow-primary">
+<img alt="Executive User Profile Avatar" class="w-9 h-9 rounded-full object-cover" data-alt="Close up executive portrait avatar in dark minimalist studio lighting with subtle green ambient backlight rim, clean biohacker aesthetic with authoritative executive calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTpm2t7Ujme3Hf3dtti0x3-RL8wZIVMEujplwA7L4uoyxrq7FeJNOOw32d8Np0Q4iKr1kFGLQ9fgDSvWFHYJcoenO4UecMlzpC4yde7-NcBlDfG3W_Efkdpkxr6vYWFlyPQ50tER2p7ePBuI0tz0hXQPhTozPrBjBWuRZRjtiktJukxy3mJuqGkPapo6LJUFpkerxayLEg-lEUkgAP79CQs7BfKpyu0B_ZNiWIiwNdT0e1CHqfbCYLABdLM87YisPHg7gULsZFxUwN"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-headline-sm font-headline-sm font-semibold tracking-wide text-on-surface">NeuroFast AI</span>
+<!-- Glowing VIP Pro badge -->
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container/20 border border-secondary/40 text-secondary text-label-caps font-label-caps">PRO</span>
+</div>
+<span class="text-label-caps font-label-caps text-outline">Autonomous Protocol</span>
+</div>
+</div>
+<!-- Trailing: Streak XP Micro-badge from JSON trailing element + dopamine gamification -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="text-label-caps font-label-caps text-on-surface font-semibold">14D</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-label-caps font-label-caps text-secondary font-medium">+120 XP</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Workspace Body -->
+<main class="pt-20 px-margin flex flex-col gap-space-lg w-full">
+<!-- HERO SECTION: 16:8 Circular Dial Autophagy Fasting Timer -->
+<section class="glass-tile rounded-xl p-space-md flex flex-col items-center relative overflow-hidden">
+<!-- Background subtle circadian grid lines -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-surface-container-lowest/80 pointer-events-none"></div>
+<!-- Timer Header Telemetry -->
+<div class="w-full flex items-center justify-between z-10 mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-label-caps font-label-caps text-primary tracking-wider uppercase">Live Fast State: 16:8 Protocol</span>
+</div>
+<div class="px-2 py-0.5 rounded-full bg-surface-container-highest/60 border border-outline-variant/30 text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary" data-icon="bolt">bolt</span>
+<span>Autophagy Lv. 3</span>
+</div>
+</div>
+<!-- Circular Radial Dial Gauge (Filled ~80% = 14h 42m of 16h target) -->
+<div class="relative w-64 h-64 flex items-center justify-center my-space-xs z-10">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 200 200">
+<!-- Background Dial Ring -->
+<circle class="text-surface-container-highest" cx="100" cy="100" fill="none" r="84" stroke="currentColor" stroke-linecap="round" stroke-width="10"></circle>
+<!-- Glow Effect Shadow Path -->
+<circle class="opacity-25 blur-[3px]" cx="100" cy="100" fill="none" r="84" stroke="#10b981" stroke-dasharray="527.78" stroke-dashoffset="95" stroke-linecap="round" stroke-width="10"></circle>
+<!-- Active Progress Dial (82% complete) -->
+<circle cx="100" cy="100" fill="none" r="84" stroke="#4edea3" stroke-dasharray="527.78" stroke-dashoffset="95" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<!-- Core Diagnostics Inside Circular Dial -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+<span class="text-label-caps font-label-caps text-outline tracking-wider uppercase">Elapsed Time</span>
+<div class="text-metric-xl-mobile font-metric-xl-mobile font-bold tracking-tight text-on-surface text-glow my-0.5">
+              14h 42m
+            </div>
+<!-- Glowing status chip -->
+<div class="px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/40 text-primary text-label-caps font-label-caps font-semibold tracking-wide mb-1 glow-primary">
+              FAT BURNING &amp; KETOSIS
+            </div>
+<p class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="hourglass_top">hourglass_top</span>
+<span><span class="text-secondary font-semibold">1h 18m</span> to Autophagy Peak</span>
+</p>
+</div>
+</div>
+<!-- Metabolic Stage Progression Chips -->
+<div class="w-full grid grid-cols-4 gap-1.5 z-10 mt-1 mb-space-md">
+<!-- Step 1: Digestive -->
+<div class="flex flex-col items-center p-1.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-caps font-label-caps text-on-surface mt-0.5">Digestion</span>
+<span class="text-[10px] text-outline">0-4h</span>
+</div>
+<!-- Step 2: Sugar Drop -->
+<div class="flex flex-col items-center p-1.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-caps font-label-caps text-on-surface mt-0.5">Glycogen</span>
+<span class="text-[10px] text-outline">4-12h</span>
+</div>
+<!-- Step 3: Ketosis (Active) -->
+<div class="flex flex-col items-center p-1.5 rounded-lg bg-primary/10 border border-primary/50 text-center glow-primary">
+<span class="material-symbols-outlined text-[14px] text-primary animate-pulse" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="text-label-caps font-label-caps text-primary font-semibold mt-0.5">Ketosis</span>
+<span class="text-[10px] text-primary-fixed-dim font-medium">12-16h</span>
+</div>
+<!-- Step 4: Autophagy (Next) -->
+<div class="flex flex-col items-center p-1.5 rounded-lg bg-surface-container-low/80 border border-outline-variant/20 text-center opacity-70">
+<span class="material-symbols-outlined text-[14px] text-outline" data-icon="lock">lock</span>
+<span class="text-label-caps font-label-caps text-outline mt-0.5">Autophagy</span>
+<span class="text-[10px] text-outline">16h+</span>
+</div>
+</div>
+<!-- Action Control Buttons -->
+<div class="w-full flex items-center gap-space-sm z-10">
+<button class="flex-1 py-3 px-3 rounded-xl bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface text-label-sm font-label-sm font-semibold flex items-center justify-center gap-1.5 transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="more_time">more_time</span>
+            Extend Fast (+1h)
+          </button>
+<button class="flex-1 py-3 px-3 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container text-label-sm font-label-sm font-semibold flex items-center justify-center gap-1.5 shadow-lg glow-primary transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="restaurant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+            End &amp; Log First Bite
+          </button>
+</div>
+</section>
+<!-- FEATURE SECTION: AI Snap Lens Macro Scanner Card -->
+<section class="glass-tile rounded-xl p-space-md flex flex-col relative overflow-hidden">
+<!-- Header Info -->
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="document_scanner">document_scanner</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">AI Lens Macro Scanner</h3>
+<p class="text-label-caps font-label-caps text-outline">Precision Computer Vision v4.2</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-label-caps font-label-caps font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            3-Sec Instant
+          </span>
+</div>
+<!-- Scanned Meal Visual Preview Tile -->
+<div class="relative w-full h-36 rounded-xl overflow-hidden mb-space-sm border border-outline-variant/40 group">
+<img alt="Wild Salmon, Avocado &amp; Quinoa Bowl" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Gourmet wild salmon fillet with sliced ripe avocado and tri-color quinoa bowl with microgreens on black slate plate, shot in cinematic dark executive lighting with luminescent biohacking scanner overlays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMmFXAh_0YhXxRv38rrBCtFpjzaUHVo9mVxDQXp6UPVq9TNzt-LpQ2LeI7BrA8j_aY0JHu-Hj9TBTymb0l5IQNz1JHyfifn7Wffm0dEL7pzGc6dOgwu3_L5auxJ6KJWJa3Rk2vgOf3gcq7_zsWHBrRB_JOFNwU1blQexGT2U-TnGw7UhHYAURdzjHkEcNShmVMyoijy8QA3nJFdyp1FumPCBA5QQO_5xnJIwn96QQ5yB77m7ZdQ8bMHPwOL_Ktsn899k2nEbn8rcvI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<!-- AI Computer Vision Recognition Bounding Overlays -->
+<div class="absolute top-2.5 left-2.5 px-2 py-1 rounded bg-surface-container-lowest/90 border border-primary/60 backdrop-blur-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary animate-spin" data-icon="lens_blur" style="animation-duration: 3s;">lens_blur</span>
+<span class="text-label-caps font-label-caps text-primary font-semibold">99.4% Match: Wild King Salmon &amp; Avocado</span>
+</div>
+<div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-on-surface">
+<div>
+<p class="text-label-sm font-label-sm font-semibold">First Bite Prep: Low Glycemic Load</p>
+<p class="text-label-caps font-label-caps text-outline">Optimal for gentle metabolic re-feeding</p>
+</div>
+<div class="px-2.5 py-1 rounded-lg bg-surface-container-high/90 border border-outline-variant/40 text-on-surface font-semibold text-label-sm">
+              540 kcal
+            </div>
+</div>
+</div>
+<!-- Macro Breakdown Telemetry Grid -->
+<div class="grid grid-cols-3 gap-2 mb-space-md">
+<!-- Protein -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col">
+<div class="flex items-center justify-between text-label-caps font-label-caps text-outline mb-1">
+<span>Protein</span>
+<span class="text-primary font-semibold">42g</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Healthy Fats -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col">
+<div class="flex items-center justify-between text-label-caps font-label-caps text-outline mb-1">
+<span>Fats (Omega)</span>
+<span class="text-secondary font-semibold">28g</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 55%;"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col">
+<div class="flex items-center justify-between text-label-caps font-label-caps text-outline mb-1">
+<span>Net Carbs</span>
+<span class="text-on-surface-variant font-semibold">24g</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 32%;"></div>
+</div>
+</div>
+</div>
+<!-- Snap Action Primary Trigger -->
+<button class="w-full py-3.5 px-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest border border-primary/40 text-on-surface text-label-sm font-label-sm font-semibold flex items-center justify-center gap-2 transition-all duration-150 active:scale-98 group">
+<span class="material-symbols-outlined text-primary text-[20px] group-hover:scale-110 transition-transform" data-icon="photo_camera" data-weight="fill" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span>Snap Next Meal (AI Scan)</span>
+<span class="text-label-caps font-label-caps text-primary px-1.5 py-0.5 rounded bg-primary/10 ml-1">Fast Auto-Log</span>
+</button>
+</section>
+<!-- FEATURE SECTION: ADHD Dopamine Micro-Habit Quests -->
+<section class="glass-tile rounded-xl p-space-md flex flex-col mb-4">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Today's Dopamine Quests</h3>
+<p class="text-label-caps font-label-caps text-outline">ADHD Kinetic Focus &amp; Metabolic Momentum</p>
+</div>
+</div>
+<span class="text-label-caps font-label-caps text-secondary font-semibold">+60 / 100 XP</span>
+</div>
+<!-- Quest List -->
+<div class="flex flex-col gap-2">
+<!-- Quest Item 1 (Completed) -->
+<div class="p-3 rounded-lg bg-surface-container-low border border-primary/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/20 border border-primary flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface line-through opacity-80">Cold Water Electro-Hydration (500ml)</p>
+<p class="text-label-caps font-label-caps text-outline">Sodium &amp; Potassium balance restored</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-label-caps font-label-caps font-semibold">+20 pts</span>
+</div>
+<!-- Quest Item 2 (Completed) -->
+<div class="p-3 rounded-lg bg-surface-container-low border border-primary/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/20 border border-primary flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface line-through opacity-80">10-Min Deep Work Fasting Focus Block</p>
+<p class="text-label-caps font-label-caps text-outline">Alpha brainwave ketone mobilization</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-label-caps font-label-caps font-semibold">+40 pts</span>
+</div>
+<!-- Quest Item 3 (In Progress) -->
+<div class="p-3 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full border border-secondary/60 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[14px] animate-pulse" data-icon="directions_walk">directions_walk</span>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface font-medium">Post-Fast 15-Min Low Glycemic Walk</p>
+<p class="text-label-caps font-label-caps text-secondary font-medium">Prevents postprandial glucose spike</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/40 text-secondary text-label-caps font-label-caps font-semibold">+40 pts</span>
+</div>
+</div>
+</section>
+</main>
+<!-- STICKY CONVERSION LUXURY PRO PAYWALL BANNER (Docked above bottom navigation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 max-w-lg mx-auto px-3 pb-1.5 pointer-events-auto">
+<div class="relative rounded-xl p-3 bg-surface-container-lowest/95 backdrop-blur-xl border border-secondary/50 glow-secondary shadow-2xl flex flex-col gap-2 overflow-hidden">
+<!-- Gold luxury subtle sheen accent -->
+<div class="absolute -top-10 -right-10 w-28 h-28 bg-secondary/15 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold tracking-wider uppercase">SAVE 70%</span>
+<span class="text-label-sm font-label-sm font-semibold text-on-surface">Executive Longevity Suite</span>
+</div>
+<span class="text-label-caps font-label-caps text-secondary font-bold">7-Day Free Trial</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface font-medium">Unlock Unlimited Scans &amp; AI Forecaster</span>
+<span class="text-[11px] text-outline">Then $29.99/yr ($2.50/mo) • Cancel anytime</span>
+</div>
+<button class="py-2 px-3.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container hover:opacity-95 text-surface-container-lowest font-bold text-label-sm flex items-center gap-1 shadow-md active:scale-95 transition-transform shrink-0">
+<span>Start Free Trial</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SHARED COMPONENT: BottomNavBar (Strict JSON & Semantic Filter Match) -->
+<!-- Destination 0: 'Fast' is ACTIVE because user is on fasting timer dashboard -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center px-4 pt-2 pb-6 max-w-lg mx-auto w-full bg-surface-container-lowest/90 dark:bg-surface-container-lowest/90 backdrop-blur-xl shadow-lg shadow-surface-container-lowest/50">
+<!-- Nav Item 0: Fast (Active match) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary font-medium gap-1 py-1 hover:text-primary-fixed-dim transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#fast">
+<span class="material-symbols-outlined text-[24px]" data-icon="timer" data-weight="fill" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="text-label-caps font-label-caps">Fast</span>
+</a>
+<!-- Nav Item 1: Scan (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline font-normal gap-1 py-1 hover:text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#scan">
+<span class="material-symbols-outlined text-[24px]" data-icon="document_scanner">document_scanner</span>
+<span class="text-label-caps font-label-caps">Scan</span>
+</a>
+<!-- Nav Item 2: Focus (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline font-normal gap-1 py-1 hover:text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#focus">
+<span class="material-symbols-outlined text-[24px]" data-icon="bolt">bolt</span>
+<span class="text-label-caps font-label-caps">Focus</span>
+</a>
+<!-- Nav Item 3: Protocol (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline font-normal gap-1 py-1 hover:text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#protocol">
+<span class="material-symbols-outlined text-[24px]" data-icon="tune">tune</span>
+<span class="text-label-caps font-label-caps">Protocol</span>
+</a>
+</nav>
+</div>
+</body></html>

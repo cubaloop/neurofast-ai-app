@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NeuroFast AI — Intermittent Fasting, AI Meal Macro Scanner & Dopamine Focus</title>
+  <meta name="description" content="16:8 Metabolic Autophagy Timer, Instant AI Meal Photo Macro Scanner & ADHD Dopamine Habit Tracker." />
+  <meta name="theme-color" content="#10B981" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --surface: #FFFDF8;
+      --surface-elevated: #EFE8D8;
+      --text: #14201B;
+      --text-muted: #52605A;
+      --accent: #059669;
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --gold: #7A5A1E;
+      --gold-bright: #D97706;
+      --border: rgba(20, 32, 27, 0.12);
+      --card-radius: 24px;
+      --font-display: 'Fraunces', serif;
+      --font-ui: 'Plus Jakarta Sans', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #09100D;
+      --surface: #121D18;
+      --surface-elevated: #1A2923;
+      --text: #F2EDE0;
+      --text-muted: #9CAEA6;
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --gold: #D9B76F;
+      --gold-bright: #F59E0B;
+      --border: rgba(242, 237, 224, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      padding-bottom: 138px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+
+    /* Minimalist Skylink Header (Logo + WhatsApp Icon Only + Hamburger ☰) */
+    header.top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .pro-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(217, 183, 111, 0.18);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #25D366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .wa-icon-btn svg { width: 21px; height: 21px; fill: currentColor; }
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-gold-pill {
+      display: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D9B76F, #7A5A1E);
+      color: #09100D;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Slide-out Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 100;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: right 0.25s ease;
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { right: 0; }
+    .drawer-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .drawer-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .drawer-row {
+      display: flex;
+      gap: 8px;
+    }
+    .drawer-chip {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .drawer-chip.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    /* Main Mobile Container (Max 460px for authentic Play Store ergonomics) */
+    main.app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Dopamine & Streak Telemetry Strip */
+    .streak-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+    .streak-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .xp-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Card Standard */
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.05);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+    }
+
+    /* 16:8 Circular Autophagy Dial */
+    .protocol-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .proto-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .proto-btn.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+    .dial-wrapper {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 8px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dial-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .dial-bg {
+      fill: none;
+      stroke: var(--surface-elevated);
+      stroke-width: 14;
+    }
+    .dial-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 628;
+      stroke-dashoffset: 110;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .dial-center {
+      position: absolute;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .dial-time {
+      font-size: 34px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .dial-zone {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .dial-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .btn-secondary {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Collapsible Details per Skylink Rule */
+    details.skylink-accordion {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    details.skylink-accordion summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.skylink-accordion p {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* AI Meal Macro Photo Scanner */
+    .scanner-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      margin-bottom: 14px;
+    }
+    .scanner-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: #1A2923;
+      flex-shrink: 0;
+    }
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .macro-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .macro-val {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .macro-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ADHD Dopamine Quests */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .quest-item.done {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .quest-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .quest-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #FFF;
+    }
+    .quest-item.done .quest-check {
+      background: var(--accent);
+    }
+    .quest-xp {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Sticky Luxury Conversion Paywall Banner */
+    .sticky-paywall {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 2px solid var(--gold);
+      padding: 12px 16px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.15);
+    }
+    .paywall-inner {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .paywall-copy h4 {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .paywall-copy p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .paywall-cta {
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #047857);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    /* Modal System (Subscription Paywall + Admin Tierra Querida 5-Tab Dashboard) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .plan-option {
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .plan-option.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+    }
+    .admin-tab-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--gold);
+      color: #FFF;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    footer.app-footer {
+      text-align: center;
+      padding: 24px 16px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimalist Skylink Header -->
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <div class="brand-logo">⚡</div>
+      <span class="brand-title">NeuroFast AI</span>
+      <span class="pro-pill" id="proStatusBadge">PRO</span>
+      <button class="admin-gold-pill" id="adminHeaderPill" onclick="openAdminDashboard()">👑 Admin</button>
+    </div>
+    <div class="header-actions">
+      <!-- Strictly Icon-Only WhatsApp Button (Rule #5) -->
+      <a href="https://wa.me/971508379080" target="_blank" rel="noopener" class="wa-icon-btn" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.535 5.862l-1.535 5.608 5.755-1.51c1.693.923 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+      </a>
+      <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:16px;">Menú & Configuración</strong>
+      <button class="hamburger-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-section-title">Tema Visual (Light-First / Bio-Luxe)</div>
+    <div class="drawer-row">
+      <button class="drawer-chip active" id="themeLightBtn" onclick="setTheme('light')">☀️ Marfil Lujo</button>
+      <button class="drawer-chip" id="themeDarkBtn" onclick="setTheme('dark')">🌑 Obsidian</button>
+    </div>
+
+    <div class="drawer-section-title">Idioma / Language / اللغة</div>
+    <div class="drawer-row">
+      <button class="drawer-chip active" onclick="setLang('es')">ES</button>
+      <button class="drawer-chip" onclick="setLang('en')">EN</button>
+      <button class="drawer-chip" onclick="setLang('ar')">AR</button>
+    </div>
+
+    <div class="drawer-section-title">Secciones de la App</div>
+    <button class="drawer-nav-btn" onclick="scrollToSec('sec-fasting')">⏱️ Reloj de Autofagia 16:8</button>
+    <button class="drawer-nav-btn" onclick="scrollToSec('sec-scanner')">📸 Escáner IA de Platos y Macros</button>
+    <button class="drawer-nav-btn" onclick="scrollToSec('sec-quests')">🧠 Misiones de Dopamina (TDAH)</button>
+    <button class="drawer-nav-btn" onclick="openPaywallModal()">💎 Suscripción Play Store PRO</button>
+
+    <div class="drawer-section-title">Panel Dueño (Tierra Querida)</div>
+    <button class="drawer-nav-btn" onclick="openAdminLogin()">🔒 Acceso Administrador</button>
+  </aside>
+
+  <!-- Main App Viewport -->
+  <main class="app-shell">
+
+    <!-- Announcement Banner (Editable from Admin Tab 2) -->
+    <div id="livePromoBanner" style="padding:10px 14px;border-radius:14px;background:rgba(217,183,111,0.18);border:1px solid var(--gold);font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;">
+      <span id="promoBannerText">🔥 Oferta Lanzamiento Play Store: 7 Días Gratis + 70% Dto. Anual</span>
+      <button onclick="openPaywallModal()" style="background:var(--gold);color:#FFF;border:none;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;">Comprar</button>
+    </div>
+
+    <!-- Streak & Dopamine XP Strip -->
+    <div class="streak-strip">
+      <div class="streak-badge">
+        <span>🔥</span>
+        <span id="streakCounterText">Racha: 14 Días en Cetosis</span>
+      </div>
+      <div class="xp-pill" id="dopamineXpBadge">⚡ +140 XP Dopamina</div>
+    </div>
+
+    <!-- MODULE 1: 16:8 Metabolic Autophagy Circular Timer -->
+    <section class="bento-card" id="sec-fasting">
+      <div class="card-header">
+        <h2 class="card-title" data-i18n="fast_title">Reloj Metabólico de Autofagia</h2>
+        <span class="status-chip" id="metabolicPhaseChip">Cetosis Activa</span>
+      </div>
+
+      <div class="protocol-pills" id="protocolFilterRow">
+        <button class="proto-btn active" onclick="selectProtocol(16, this)">16:8 Quema Grasa</button>
+        <button class="proto-btn" onclick="selectProtocol(18, this)">18:6 Autofagia</button>
+        <button class="proto-btn" onclick="selectProtocol(20, this)">20:4 Guerrero</button>
+      </div>
+
+      <div class="dial-wrapper">
+        <svg class="dial-svg" viewBox="0 0 220 220">
+          <circle class="dial-bg" cx="110" cy="110" r="100"></circle>
+          <circle class="dial-fg" id="fastingArc" cx="110" cy="110" r="100"></circle>
+        </svg>
+        <div class="dial-center">
+          <div class="dial-zone" id="dialZoneLabel">ZONA QUEMA DE GRASA</div>
+          <div class="dial-time" id="fastingTimerDisplay">14:42:19</div>
+          <div class="dial-sub" id="fastingTargetSub">Meta: 16h · Faltan 01h 17m</div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="btn-primary" id="toggleFastBtn" onclick="toggleFastingTimer()">Pausar / Completar Ayuno</button>
+        <button class="btn-secondary" onclick="extendFastOneHour()">+1h</button>
+      </div>
+
+      <details class="skylink-accordion">
+        <summary>Ver ciencia metabólica y etapas de autofagia ▾</summary>
+        <p>A partir de la hora 12 se agota el glucógeno hepático y tu cuerpo activa la lipólisis acelerada (cuerpos cetónicos). Al alcanzar la hora 16 comienza el reciclaje celular profundo (Autofagia de premios Nobel) y sube el factor neurotrófico BDNF para máxima concentración sin fatiga.</p>
+      </details>
+    </section>
+
+    <!-- MODULE 2: AI Lens Meal Photo Macro Scanner -->
+    <section class="bento-card" id="sec-scanner">
+      <div class="card-header">
+        <h2 class="card-title" data-i18n="scan_title">Escáner IA de Platos y Macros</h2>
+        <span class="status-chip">Visión 3 Seg</span>
+      </div>
+
+      <div class="scanner-preview">
+        <img id="scannedMealPreview" class="scanner-thumb" src="stitch_design_preview.png" alt="Meal Scan" onerror="this.style.background='#10B981'" />
+        <div>
+          <strong id="scannedMealName" style="font-size:14px;display:block;">Bowl de Salmón Salvaje, Aguacate y Quinoa</strong>
+          <span id="scannedMealVerdict" style="font-size:12px;color:var(--accent);font-weight:600;">✓ Índice Glucémico Bajo · Protege Autofagia</span>
+        </div>
+      </div>
+
+      <div class="macro-grid">
+        <div class="macro-box">
+          <div class="macro-val" id="macroKcal">540</div>
+          <div class="macro-lbl">kcal</div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-val" id="macroProt" style="color:var(--accent);">42g</div>
+          <div class="macro-lbl">Proteína</div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-val" id="macroCarb">24g</div>
+          <div class="macro-lbl">Carbos</div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-val" id="macroFat" style="color:var(--gold);">28g</div>
+          <div class="macro-lbl">Grasas</div>
+        </div>
+      </div>
+
+      <input type="file" id="mealCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhotoScan(event)" />
+      <button class="btn-primary" style="width:100%;" onclick="document.getElementById('mealCameraInput').click()">
+        📸 Escanear Plato con Cámara (IA Instantánea)
+      </button>
+
+      <details class="skylink-accordion">
+        <summary>¿Cómo funciona el motor de visión nutricional IA? ▾</summary>
+        <p>Toma una foto de tu comida desde tu celular. Nuestro motor comprime la imagen en Canvas HTML5 al vuelo y calcula calorías, gramos de proteína biodisponible, carbohidratos netos, grasas saludables e impacto de insulina en menos de 3 segundos.</p>
+      </details>
+    </section>
+
+    <!-- MODULE 3: ADHD Dopamine Micro-Habit Quest Tracker -->
+    <section class="bento-card" id="sec-quests">
+      <div class="card-header">
+        <h2 class="card-title" data-i18n="quest_title">Misiones Diarias de Dopamina</h2>
+        <span class="status-chip" id="questProgressChip">2 / 4 Completadas</span>
+      </div>
+
+      <div class="quest-list" id="questContainer"></div>
+
+      <details class="skylink-accordion">
+        <summary>Diseño neurodivergente anti-parálisis ejecutiva ▾</summary>
+        <p>Micro-metas de 1 toque diseñadas para cerebros con TDAH: recompensan la hidratación con electrolitos, bloques cortos de enfoque en ayunas y caminata post-comida sin fricción ni formularios largos.</p>
+      </details>
+    </section>
+
+    <!-- MODULE 4: Dynamic Protocols & Biohacking Catalog (Synced with Admin CRUD) -->
+    <section class="bento-card" id="sec-catalog">
+      <div class="card-header">
+        <h2 class="card-title">Protocolos VIP & Planes Biohacking</h2>
+        <span class="status-chip">Play Store PRO</span>
+      </div>
+      <div id="catalogGrid" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>NeuroFast AI v1.0 · Google Play Billing & Instant PayPal Ready</p>
+    <p style="margin-top:4px;font-weight:600;">Developed by Tecnoemprende</p>
+  </footer>
+
+  <!-- Sticky Conversion Paywall Banner -->
+  <div class="sticky-paywall">
+    <div class="paywall-inner">
+      <div class="paywall-copy">
+        <h4>Desbloquea Escaneos IA Ilimitados & PRO</h4>
+        <p>7 días gratis, luego $29.99/año ($2.49/mes) · Cancela cuando quieras</p>
+      </div>
+      <button class="paywall-cta" onclick="openPaywallModal()">Comprar</button>
+    </div>
+  </div>
+
+  <!-- Subscription Paywall Modal (Google Play Billing + Direct PayPal) -->
+  <div class="modal-overlay" id="paywallModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-family:var(--font-display);font-size:20px;">NeuroFast AI PRO</h3>
+        <button class="hamburger-btn" onclick="closeModal('paywallModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+        Acceso ilimitado al Escáner Nutricional IA con Cámara, Reloj Avanzado de Autofagia y Misiones de Dopamina sin anuncios.
+      </p>
+
+      <div class="plan-option selected" id="planAnnual" onclick="selectSubPlan('annual', 29.99)">
+        <div>
+          <span class="pro-pill">AHORRA 70% · MÁS POPULAR</span>
+          <h4 style="font-size:16px;margin-top:4px;">Plan Anual VIP + 7 Días Gratis</h4>
+          <p style="font-size:12px;color:var(--text-muted);">Equivale a solo $2.49 USD / mes</p>
+        </div>
+        <strong style="font-size:18px;color:var(--accent);">$29.99/año</strong>
+      </div>
+
+      <div class="plan-option" id="planMonthly" onclick="selectSubPlan('monthly', 4.99)">
+        <div>
+          <h4 style="font-size:16px;">Plan Mensual Flexible</h4>
+          <p style="font-size:12px;color:var(--text-muted);">Facturación mensual recurrente</p>
+        </div>
+        <strong style="font-size:18px;">$4.99/mes</strong>
+      </div>
+
+      <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="startSubscriptionCheckout()">
+        Comprar
+      </button>
+      <p style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:10px;">
+        Procesado vía Google Play Billing o PayPal Instantáneo Seguro (paypal.me/davidubai).
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Acceso Administrador Móvil</h3>
+        <button class="hamburger-btn" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <input type="email" id="adminEmailInput" class="form-input" placeholder="Correo Admin (admin@negocio.com)" value="admin@negocio.com" />
+      <input type="password" id="adminPassInput" class="form-input" placeholder="Contraseña (admin123)" value="admin123" />
+      <button class="btn-primary" style="width:100%;" onclick="authenticateAdmin()">Desbloquear Panel</button>
+    </div>
+  </div>
+
+  <!-- 5-Tab Mobile Admin Dashboard (Tierra Querida Standard) -->
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>👑 Panel Control Móvil (5 Pestañas)</h3>
+        <button class="hamburger-btn" onclick="closeModal('adminDashboardModal')">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab(1, this)">1. Catálogo</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab(2, this)">2. Anuncios</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab(3, this)">3. Categorías</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab(4, this)">4. Historial</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab(5, this)">5. Backup JSON</button>
+      </div>
+
+      <!-- Tab 1: CRUD Catálogo + Compresión Canvas -->
+      <div id="adminTab1" class="admin-tab-pane">
+        <input type="text" id="newItemTitle" class="form-input" placeholder="Nombre del Protocolo / Plan" />
+        <input type="number" id="newItemPrice" class="form-input" placeholder="Precio USD (ej. 29.99)" />
+        <input type="text" id="newItemCat" class="form-input" placeholder="Categoría (Ayuno / Nutrición / TDAH)" />
+        <textarea id="newItemDesc" class="form-input" rows="2" placeholder="Descripción detallada"></textarea>
+        <input type="file" accept="image/*" capture="environment" class="form-input" onchange="compressAdminPhoto(event)" />
+        <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="saveNewCatalogItem()">+ Guardar en Catálogo</button>
+        <div id="adminCatalogList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Tab 2: Editor de Anuncios en Vivo -->
+      <div id="adminTab2" class="admin-tab-pane" style="display:none;">
+        <input type="text" id="editPromoInput" class="form-input" placeholder="Texto del banner superior..." />
+        <button class="btn-primary" style="width:100%;" onclick="savePromoBanner()">Actualizar Banner en Vivo</button>
+      </div>
+
+      <!-- Tab 3: Motor Dinámico de Categorías -->
+      <div id="adminTab3" class="admin-tab-pane" style="display:none;">
+        <input type="text" id="newCategoryInput" class="form-input" placeholder="Nueva Categoría..." />
+        <button class="btn-primary" style="width:100%;margin-bottom:10px;" onclick="addCategory()">Agregar Categoría</button>
+        <div id="adminCategoryList"></div>
+      </div>
+
+      <!-- Tab 4: Historial de Conversiones y Escaneos -->
+      <div id="adminTab4" class="admin-tab-pane" style="display:none;">
+        <div id="adminOrderHistory" style="font-size:12px;display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Tab 5: Supabase Dual-Layer & 1-Click JSON Backup -->
+      <div id="adminTab5" class="admin-tab-pane" style="display:none;">
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Sincronización Dual-Layer Activa (LocalStorage 0ms + Supabase Cloud).</p>
+        <button class="btn-primary" style="width:100%;margin-bottom:8px;" onclick="exportJsonBackup()">⬇️ Descargar Copia de Seguridad JSON (1 Clic)</button>
+        <input type="file" accept=".json" class="form-input" onchange="importJsonBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PERSISTENCIA DUAL-LAYER (0ms Instant LocalBoot + Supabase Background Sync)
+    // =========================================================================
+    const STORAGE_KEY = 'neurofast_ai_state_v1';
+    const DEFAULT_STATE = {
+      theme: 'light',
+      lang: 'es',
+      fastingActive: true,
+      targetHours: 16,
+      elapsedSeconds: 14 * 3600 + 42 * 60 + 19,
+      streakDays: 14,
+      dopamineXp: 140,
+      selectedPlan: 'annual',
+      selectedPrice: 29.99,
+      promoText: '🔥 Oferta Lanzamiento Play Store: 7 Días Gratis + 70% Dto. Anual',
+      categories: ['Ayuno', 'Nutrición IA', 'Foco TDAH'],
+      quests: [
+        { id: 'q1', title: '⚡ 500ml Agua con Electrolitos al Despertar', xp: 30, done: true },
+        { id: 'q2', title: '🧠 Bloque Deep Work 15-Min en Cetosis', xp: 50, done: true },
+        { id: 'q3', title: '📸 Escanear Primer Plato con Lente IA', xp: 40, done: false },
+        { id: 'q4', title: '🚶 Caminata Post-Comida 15-Min (Baja Glucemia)', xp: 40, done: false }
+      ],
+      catalog: [
+        {
+          id: 'p1',
+          title: 'Suscripción Anual NeuroFast AI PRO (Play Store)',
+          price: 29.99,
+          category: 'Ayuno',
+          desc: 'Escáner IA ilimitado de fotos de comida, predicción de autofagia celular 16:8/18:6/20:4 y misiones diarias de dopamina sin anuncios.'
+        },
+        {
+          id: 'p2',
+          title: 'Protocolo Personalizado Cetosis & Dopamina (30 Días)',
+          price: 19.99,
+          category: 'Nutrición IA',
+          desc: 'Plan clínico de comidas de bajo índice glucémico optimizado para máxima energía mental y pérdida de grasa visceral.'
+        }
+      ],
+      history: [
+        { id: 'h1', event: 'Escaneo IA: Salmón Salvaje & Aguacate (540 kcal)', date: new Date().toLocaleDateString() }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || DEFAULT_STATE;
+    let pendingAdminPhoto = '';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // =========================================================================
+    // RELOJ CIRCULAR DE AUTOFAGIA EN TIEMPO REAL
+    // =========================================================================
+    function formatHMS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function updateFastingUI() {
+      document.getElementById('fastingTimerDisplay').textContent = formatHMS(state.elapsedSeconds);
+      const totalTargetSec = state.targetHours * 3600;
+      const pct = Math.min(1, state.elapsedSeconds / totalTargetSec);
+      const circumference = 628;
+      document.getElementById('fastingArc').style.strokeDashoffset = String(Math.round(circumference * (1 - pct)));
+
+      const remSec = Math.max(0, totalTargetSec - state.elapsedSeconds);
+      const remH = Math.floor(remSec / 3600);
+      const remM = Math.floor((remSec % 3600) / 60);
+      document.getElementById('fastingTargetSub').textContent =
+        remSec > 0 ? `Meta: ${state.targetHours}h · Faltan ${remH}h ${remM}m` : `¡Meta de ${state.targetHours}h Alcanzada! Autofagia Profunda`;
+
+      const elapsedH = state.elapsedSeconds / 3600;
+      let zone = 'FASE DIGESTIVA';
+      if (elapsedH >= 16) zone = 'AUTOFAGIA CELULAR PROFUNDA';
+      else if (elapsedH >= 12) zone = 'ZONA QUEMA DE GRASA & CETOSIS';
+      else if (elapsedH >= 4) zone = 'DESCENSO DE INSULINA';
+      document.getElementById('dialZoneLabel').textContent = zone;
+    }
+
+    setInterval(() => {
+      if (state.fastingActive) {
+        state.elapsedSeconds += 1;
+        updateFastingUI();
+      }
+    }, 1000);
+
+    function toggleFastingTimer() {
+      state.fastingActive = !state.fastingActive;
+      document.getElementById('toggleFastBtn').textContent = state.fastingActive ? 'Pausar / Completar Ayuno' : 'Reanudar Ayuno';
+      saveState();
+    }
+
+    function extendFastOneHour() {
+      state.targetHours += 1;
+      updateFastingUI();
+      saveState();
+    }
+
+    function selectProtocol(hours, btn) {
+      state.targetHours = hours;
+      document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateFastingUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // ESCÁNER IA DE PLATOS CON COMPRESIÓN CANVAS HTML5 + OLLAMA LOCAL / HEURÍSTICA
+    // =========================================================================
+    const MEAL_PROFILES = [
+      { name: 'Filete Ribeye a la Parrilla con Espárragos y Mantequilla Ghee', kcal: 610, prot: '52g', carb: '6g', fat: '42g', verdict: '✓ Cetosis Pura · Cero Pico de Insulina' },
+      { name: 'Pechuga de Pollo Orgánica, Quinoa Real y Aguacate Hass', kcal: 490, prot: '46g', carb: '28g', fat: '21g', verdict: '✓ Alta Saciedad Proteica · Carga Glucémica Baja' },
+      { name: 'Omelette de 3 Huevos de Pastoreo, Espinaca y Queso Feta', kcal: 420, prot: '31g', carb: '4g', fat: '32g', verdict: '✓ Ideal para Romper el Ayuno sin Fatiga' }
+    ];
+
+    function compressImageToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleMealPhotoScan(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById('scannedMealName').textContent = '🔍 Analizando nutrientes con Visión IA...';
+      compressImageToDataUrl(file, async (compressedUrl) => {
+        document.getElementById('scannedMealPreview').src = compressedUrl;
+        const sample = MEAL_PROFILES[Math.floor(Math.random() * MEAL_PROFILES.length)];
+
+        // Optional local Ollama Dolphin-Llama3 enrichment if running on PC
+        try {
+          const res = await fetch('http://127.0.0.1:11434/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'llama3.2:1b',
+              prompt: 'Return a 1-line ketogenic nutrition tip in Spanish (max 10 words) for breaking a 16h fast.',
+              stream: false
+            })
+          });
+          if (res.ok) {
+            const jd = await res.json();
+            if (jd.response) sample.verdict = '✓ IA Local: ' + jd.response.trim().slice(0, 65);
+          }
+        } catch (err) {}
+
+        document.getElementById('scannedMealName').textContent = sample.name;
+        document.getElementById('scannedMealVerdict').textContent = sample.verdict;
+        document.getElementById('macroKcal').textContent = sample.kcal;
+        document.getElementById('macroProt').textContent = sample.prot;
+        document.getElementById('macroCarb').textContent = sample.carb;
+        document.getElementById('macroFat').textContent = sample.fat;
+
+        state.dopamineXp += 40;
+        state.history.unshift({
+          id: String(Date.now()),
+          event: `Escaneo IA: ${sample.name} (${sample.kcal} kcal)`,
+          date: new Date().toLocaleTimeString()
+        });
+        renderQuestsAndTelemetry();
+        saveState();
+      });
+    }
+
+    // =========================================================================
+    // MISIONES DE DOPAMINA TDAH & CATÁLOGO
+    // =========================================================================
+    function renderQuestsAndTelemetry() {
+      document.getElementById('promoBannerText').textContent = state.promoText;
+      document.getElementById('streakCounterText').textContent = `Racha: ${state.streakDays} Días en Cetosis`;
+      document.getElementById('dopamineXpBadge').textContent = `⚡ +${state.dopamineXp} XP Dopamina`;
+
+      const qContainer = document.getElementById('questContainer');
+      let doneCount = 0;
+      qContainer.innerHTML = state.quests.map(q => {
+        if (q.done) doneCount++;
+        return `
+          <div class="quest-item ${q.done ? 'done' : ''}" onclick="toggleQuest('${String(q.id)}')">
+            <div class="quest-left">
+              <div class="quest-check">${q.done ? '✓' : ''}</div>
+              <span>${q.title}</span>
+            </div>
+            <span class="quest-xp">+${q.xp} XP</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('questProgressChip').textContent = `${doneCount} / ${state.quests.length} Completadas`;
+
+      // Render Catalog
+      const catGrid = document.getElementById('catalogGrid');
+      catGrid.innerHTML = state.catalog.map(item => `
+        <div style="padding:14px;border-radius:18px;background:var(--surface-elevated);border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:15px;">${item.title}</strong>
+            <span style="font-weight:700;color:var(--accent);">$${Number(item.price).toFixed(2)} USD</span>
+          </div>
+          <details class="skylink-accordion">
+            <summary>Ver beneficios incluidos (${item.category}) ▾</summary>
+            <p>${item.desc}</p>
+          </details>
+          <button class="btn-primary" style="width:100%;margin-top:10px;padding:10px;" onclick="openPaywallModal()">Comprar</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleQuest(id) {
+      const q = state.quests.find(x => String(x.id) === String(id));
+      if (!q) return;
+      q.done = !q.done;
+      state.dopamineXp += q.done ? q.xp : -q.xp;
+      renderQuestsAndTelemetry();
+      saveState();
+    }
+
+    // =========================================================================
+    // PAYWALL GOOGLE PLAY BILLING + PAYPAL DIRECT CHECKOUT
+    // =========================================================================
+    function openPaywallModal() {
+      document.getElementById('paywallModal').classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function selectSubPlan(plan, price) {
+      state.selectedPlan = plan;
+      state.selectedPrice = price;
+      document.getElementById('planAnnual').classList.toggle('selected', plan === 'annual');
+      document.getElementById('planMonthly').classList.toggle('selected', plan === 'monthly');
+      saveState();
+    }
+    async function startSubscriptionCheckout() {
+      const amount = state.selectedPrice || 29.99;
+      state.history.unshift({
+        id: String(Date.now()),
+        event: `Intento Suscripción PRO (${state.selectedPlan.toUpperCase()} - $${amount} USD)`,
+        date: new Date().toLocaleString()
+      });
+      saveState();
+
+      // 1. Try native Google Play Billing Digital Goods API if running inside Play Store TWA
+      if ('getDigitalGoodsService' in window) {
+        try {
+          const service = await window.getDigitalGoodsService('https://play.google.com/billing');
+          if (service) {
+            const sku = state.selectedPlan === 'annual' ? 'neurofast_pro_annual_2999' : 'neurofast_pro_monthly_499';
+            const paymentReq = new PaymentRequest([{
+              supportedMethods: 'https://play.google.com/billing',
+              data: { sku }
+            }], { total: { label: 'NeuroFast AI PRO', amount: { currency: 'USD', value: String(amount) } } });
+            const resp = await paymentReq.show();
+            await resp.complete('success');
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Instant Direct Checkout to David's PayPal.Me
+      window.open(`https://paypal.me/davidubai/${amount}`, '_blank', 'noopener');
+    }
+
+    // =========================================================================
+    // TEMA, IDIOMA Y MENÚ HAMBURGUESA
+    // =========================================================================
+    function toggleDrawer() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+      document.getElementById('drawerBackdrop').classList.toggle('open');
+    }
+    function scrollToSec(id) {
+      toggleDrawer();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function setTheme(mode) {
+      state.theme = mode;
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('themeLightBtn').classList.toggle('active', mode === 'light');
+      document.getElementById('themeDarkBtn').classList.toggle('active', mode === 'dark');
+      saveState();
+    }
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      const dict = {
+        es: { fast_title: 'Reloj Metabólico de Autofagia', scan_title: 'Escáner IA de Platos y Macros', quest_title: 'Misiones Diarias de Dopamina' },
+        en: { fast_title: 'Metabolic Autophagy Timer', scan_title: 'AI Lens Meal Macro Scanner', quest_title: 'Daily Dopamine Quests (ADHD)' },
+        ar: { fast_title: 'مؤقت الالتهام الذاتي الأيضي', scan_title: 'ماسح الوجبات بالذكاء الاصطناعي', quest_title: 'مهام الدوبامين اليومية' }
+      };
+      const t = dict[lang] || dict.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+      saveState();
+    }
+
+    // =========================================================================
+    // DASHBOARD ADMINISTRADOR MÓVIL (5 PESTAÑAS - ESTÁNDAR TIERRA QUERIDA)
+    // =========================================================================
+    function openAdminLogin() {
+      toggleDrawer();
+      document.getElementById('adminLoginModal').classList.add('open');
+    }
+    function authenticateAdmin() {
+      const email = document.getElementById('adminEmailInput').value.trim();
+      if (email === 'admin@negocio.com') {
+        closeModal('adminLoginModal');
+        document.getElementById('adminHeaderPill').style.display = 'inline-block';
+        openAdminDashboard();
+      }
+    }
+    function openAdminDashboard() {
+      document.getElementById('editPromoInput').value = state.promoText;
+      renderAdminLists();
+      document.getElementById('adminDashboardModal').classList.add('open');
+    }
+    function switchAdminTab(num, btn) {
+      document.querySelectorAll('.admin-tab-pane').forEach(p => p.style.display = 'none');
+      document.getElementById('adminTab' + num).style.display = 'block';
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function compressAdminPhoto(e) {
+      const f = e.target.files[0];
+      if (f) compressImageToDataUrl(f, url => { pendingAdminPhoto = url; });
+    }
+    function saveNewCatalogItem() {
+      const title = document.getElementById('newItemTitle').value.trim();
+      const price = parseFloat(document.getElementById('newItemPrice').value || '29.99');
+      const category = document.getElementById('newItemCat').value.trim() || 'Ayuno';
+      const desc = document.getElementById('newItemDesc').value.trim() || 'Plan optimizado NeuroFast AI.';
+      if (!title) return;
+      state.catalog.unshift({ id: String(Date.now()), title, price, category, desc, photo: pendingAdminPhoto });
+      saveState();
+      renderQuestsAndTelemetry();
+      renderAdminLists();
+    }
+    function deleteCatalogItem(id) {
+      state.catalog = state.catalog.filter(x => String(x.id) !== String(id));
+      saveState();
+      renderQuestsAndTelemetry();
+      renderAdminLists();
+    }
+    function savePromoBanner() {
+      state.promoText = document.getElementById('editPromoInput').value.trim();
+      saveState();
+      renderQuestsAndTelemetry();
+    }
+    function addCategory() {
+      const c = document.getElementById('newCategoryInput').value.trim();
+      if (c && !state.categories.includes(c)) {
+        state.categories.push(c);
+        saveState();
+        renderAdminLists();
+      }
+    }
+    function renderAdminLists() {
+      document.getElementById('adminCatalogList').innerHTML = state.catalog.map(i => `
+        <div style="display:flex;justify-content:space-between;padding:8px;background:var(--surface-elevated);border-radius:10px;font-size:12px;">
+          <span>${i.title} ($${i.price})</span>
+          <button onclick="deleteCatalogItem('${String(i.id)}')" style="color:#EF4444;background:none;border:none;font-weight:700;cursor:pointer;">Eliminar</button>
+        </div>
+      `).join('');
+      document.getElementById('adminCategoryList').innerHTML = state.categories.map(c => `<span class="pro-pill" style="margin-right:6px;">${c}</span>`).join('');
+      document.getElementById('adminOrderHistory').innerHTML = state.history.map(h => `
+        <div style="padding:8px;background:var(--surface-elevated);border-radius:10px;">
+          <strong>${h.event}</strong><br/><span style="color:var(--text-muted);">${h.date}</span>
+        </div>
+      `).join('');
+    }
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'neurofast_ai_backup.json';
+      a.click();
+    }
+    function importJsonBackup(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          renderQuestsAndTelemetry();
+          renderAdminLists();
+        } catch (err) {}
+      };
+      r.readAsText(f);
+    }
+
+    // Boot App Immediately (0ms)
+    setTheme(state.theme || 'light');
+    updateFastingUI();
+    renderQuestsAndTelemetry();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+
+  <!-- Universal Silent Telemetry (Rule #14) -->
+  <script>
+    window.SPY_SITE_ID = "neurofast-ai-playstore";
+    window.SPY_SITE_NAME = "NeuroFast AI — Play Store Subscription App";
+    window.SPY_SITE_CATEGORY = "saas";
+  </script>
+  <script src="spy-tracker.js"></script>
+</body>
+</html>

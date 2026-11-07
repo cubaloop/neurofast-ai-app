@@ -1,0 +1,20 @@
+{
+  "packageId": "com.tecnoemprende.neurofastai",
+  "host": "cubaloop.github.io",
+  "name": "NeuroFast AI",
+  "launcherName": "NeuroFast AI",
+  "display": "standalone",
+  "themeColor": "#10B981",
+  "navigationColor": "#0A0E14",
+  "backgroundColor": "#0A0E14",
+  "enableNotifications": true,
+  "startUrl": "/neurofast-ai-app/",
+  "iconUrl": "https://cubaloop.github.io/neurofast-ai-app/stitch_design_preview.png",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  }
+}
