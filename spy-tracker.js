@@ -6,8 +6,8 @@
       return;
     }
     if (localStorage.getItem('tecno_spy_admin_excluded') === 'true') return;
-    const SB_URL = 'https://jyrqzjctkmzdvmraqrcv.supabase.co';
-    const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5cnF6amN0a216ZHZtcmFxcmN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDA3NjI4NzYsImV4cCI6MjA1NjMzODg3Nn0.g7m2L4A1xCyv6N6E3t4x7w5Z8p9R2q1K0m3V5n8B4yQ';
+    const SB_URL = 'https://qadtcdbahcuxeopmtumr.supabase.co';
+    const SB_KEY = 'sb_publishable_8XBtjJOua1lGpj75u32miw_gJm6rdfE';
     const siteId = window.SPY_SITE_ID || 'neurofast-ai-playstore';
     const siteName = window.SPY_SITE_NAME || 'NeuroFast AI — Play Store Subscription App';
     const siteCat = window.SPY_SITE_CATEGORY || 'saas';
